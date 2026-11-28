@@ -34,10 +34,10 @@ public class TokenService {
     public record Token(String token, String tokenType, long expiresIn) {}
 
     // Include only the user ID, issuer, and timestamps, then sign with HS256.
-    public Token issue(int userId) {
+    public Token issue(int userId, long authVersion) {
         Instant now = Instant.now();
         var claims = JwtClaimsSet.builder().issuer("gameflix").subject(Integer.toString(userId))
-                .issuedAt(now).expiresAt(now.plus(lifetime)).build();
+                .claim("ver", authVersion).issuedAt(now).expiresAt(now.plus(lifetime)).build();
         var header = JwsHeader.with(MacAlgorithm.HS256).build();
         return new Token(encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue(),
                 "Bearer", lifetime.toSeconds());

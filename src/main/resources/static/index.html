@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover games and save your favorites on GameFlix.">
+    <title>GameFlix — Discover your next game</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="stylesheet" href="/assets/home.css">
+    <link rel="stylesheet" href="/assets/account.css">
+    <link rel="stylesheet" href="/assets/subscription.css">
+    <link rel="stylesheet" href="/assets/support.css">
+    <link rel="stylesheet" href="/assets/admin.css">
+    <script type="module" src="/assets/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+    <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="GameFlix home"><span class="brand-mark" data-icon="game" aria-hidden="true"></span>GAME<span>FLIX</span></a>
+        <button id="menu-toggle" class="icon-button mobile-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation" data-icon="menu"></button>
+        <div id="navigation" class="navigation">
+            <nav aria-label="Main navigation">
+                <a href="/" id="home-link" aria-current="page">Home</a>
+                <a data-feature="CATALOG" href="/?view=browse">Browse Games</a>
+                <a data-feature="FAVORITES" href="/?view=favorites">My Favorites</a>
+                <a href="/?view=subscription">Subscription</a>
+            </nav>
+            <div class="account-tools">
+                <a data-feature="GAME_SEARCH" class="icon-button" href="/?view=browse#search" aria-label="Search games" data-icon="search"></a>
+                <div id="guest-actions" class="actions">
+                    <button class="quiet" data-auth="login">Sign In</button>
+                    <a data-feature="REGISTRATION" class="button primary compact" href="/?view=register">Create Account</a>
+                </div>
+                <details id="profile-menu" hidden>
+                    <summary class="icon-button" aria-label="User profile" data-icon="user"></summary>
+                    <div class="dropdown">
+                        <a id="my-account-link" href="/?view=account">My Account</a>
+                        <a href="/?view=subscription">Manage Subscription</a>
+                        <a href="/?view=support">Customer Support</a>
+                        <a id="admin-link" href="/?view=admin" hidden>Admin Portal</a>
+                        <a id="staff-link" href="/?view=support-staff" hidden>Support Staff</a>
+                        <button id="logout">Logout</button>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="main" class="shell">
+    <section id="hero" class="hero" aria-label="Featured games">
+        <img id="hero-art" src="/assets/hero.jpg" alt="" fetchpriority="high">
+        <div class="hero-copy">
+            <p class="eyebrow" id="hero-label"><span></span> THE GAMEFLIX CATALOG</p>
+            <h1 id="hero-title">Find your next<br>favorite game.</h1>
+            <p class="hero-description" id="hero-description">Explore the catalog by genre and keep the games you want to play in one place.</p>
+            <p id="hero-genre" class="hero-genre" hidden></p>
+            <div class="actions">
+                <a id="hero-link" class="button primary" href="/?view=browse"><span id="hero-link-label">Browse Games</span></a>
+                <button id="hero-favorite" class="button secondary" hidden></button>
+            </div>
+        </div>
+        <div id="hero-controls" class="hero-controls" hidden>
+            <button id="hero-previous" type="button" class="icon-button" aria-label="Previous game" data-icon="previous"></button>
+            <span id="hero-position" class="hero-position" aria-hidden="true"></span>
+            <button id="hero-next" type="button" class="icon-button" aria-label="Next game" data-icon="next"></button>
+            <button id="hero-rotation" type="button" class="icon-button" aria-label="Pause banner rotation"></button>
+        </div>
+        <span id="hero-announcement" class="hero-announcement" aria-live="polite"></span>
+    </section>
+
+    <section id="genres" class="genre-section" aria-labelledby="genre-heading">
+        <h2 id="genre-heading">Browse by genre</h2>
+        <div id="genre-links" class="genres"></div>
+    </section>
+
+    <div id="shelves"></div>
+    <section id="subpage" class="subpage" hidden aria-labelledby="page-heading">
+        <a href="/" class="back-link">GameFlix Home</a>
+        <h1 id="page-heading" tabindex="-1"></h1>
+        <form id="search-form" role="search" hidden>
+            <input type="hidden" name="view" value="browse">
+            <label for="search">Search games</label>
+            <div class="search-fields">
+                <input id="search" name="q" type="search" placeholder="Enter a game title">
+                <select name="genre" id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option></select>
+                <button class="button primary" type="submit">Search</button>
+            </div>
+        </form>
+        <div id="page-content"></div>
+    </section>
+    <section id="account-page" hidden></section>
+    <dialog id="profile-dialog" aria-labelledby="edit-heading">
+        <button type="button" class="icon-button close" id="edit-close" aria-label="Close edit profile" data-icon="close"></button>
+        <h2 id="edit-heading">Edit Profile</h2>
+        <form id="edit-form" class="account-form" novalidate></form>
+    </dialog>
+    <p id="notice" class="notice" role="status" hidden></p>
+</main>
+
+<footer class="footer">
+    <div class="shell footer-inner">
+        <nav aria-label="Footer navigation">
+            <button data-info="about">About GameFlix</button>
+            <a href="/?view=subscription">Subscription Plans</a>
+            <a href="/?view=support">Customer Support</a>
+            <button data-info="privacy">Privacy Policy</button>
+            <button data-info="terms">Terms of Service</button>
+        </nav>
+        <p>© 2026 GameFlix. All rights reserved.</p>
+    </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-heading">
+    <button class="icon-button close" aria-label="Close dialog" data-icon="close"></button>
+    <h2 id="dialog-heading"></h2>
+    <p id="dialog-copy"></p>
+    <form id="auth-form" hidden>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="255" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" maxlength="64" autocomplete="current-password" required>
+        <p id="auth-status" role="status"></p>
+        <button class="button primary" type="submit" id="auth-submit"></button>
+    </form>
+</dialog>
+</body>
+</html>

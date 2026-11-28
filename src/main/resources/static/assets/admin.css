@@ -1,0 +1,93 @@
+.admin-mode { background: #101018; }
+.admin-mode > .header, .admin-mode > .footer { display: none; }
+.admin-mode main.shell { width: 100%; margin: 0; padding: 0; }
+.admin-mode #account-page { margin: 0; }
+.admin-portal {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+}
+.admin-top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 8px 22px;
+    background: #171722;
+    border-bottom: 1px solid var(--line);
+}
+.admin-top details { margin-left: auto; }
+.admin-portal-label { color: #d5c2ff; border-left: 1px solid #474258; padding-left: 16px; font-size: .9rem; }
+.admin-sidebar {
+    position: sticky;
+    top: 64px;
+    align-self: start;
+    display: grid;
+    gap: 5px;
+    min-height: calc(100dvh - 64px);
+    align-content: start;
+    padding: 16px 12px;
+    background: #161621;
+    border-right: 1px solid var(--line);
+}
+.admin-sidebar a { color: var(--muted); border-radius: 8px; padding: 11px; font-size: .9rem; }
+.admin-sidebar a:hover { background: #30263e; color: var(--text); }
+.admin-sidebar a[aria-current] { background: var(--primary); color: white; font-weight: 650; }
+.admin-main { min-width: 0; padding: clamp(16px, 3vw, 36px); }
+.admin-main h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); letter-spacing: -.045em; margin-bottom: 20px; }
+.admin-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.admin-totals, .admin-overview { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-totals strong { display: block; font-size: 1.7rem; margin-top: 6px; }
+.admin-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-card { min-width: 0; }
+.admin-card > .actions { margin-top: 14px; }
+.admin-card > .muted { margin-bottom: 8px; }
+.admin-toolbar, .admin-row-actions, .admin-pagination { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.admin-toolbar { margin-bottom: 12px; align-items: end; }
+.admin-toolbar .admin-field { flex: 1 1 135px; }
+.admin-pagination { justify-content: end; margin-top: 12px; }
+.admin-field { display: grid; gap: 5px; min-width: 0; font-size: .875rem; font-weight: 650; }
+.admin-field :is(input, select, textarea) { width: 100%; }
+.admin-field textarea {
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid #555568;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-height: 84px;
+    font: inherit;
+}
+.admin-table-frame { max-width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.admin-table { width: 100%; border-collapse: collapse; background: #1b1b27; font-size: .875rem; }
+.admin-table :is(th, td) { text-align: left; padding: 11px 9px; }
+.admin-table th { background: #292938; white-space: nowrap; }
+.admin-table td { border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.admin-table tbody tr:hover { background: #292438; }
+.admin-row-actions .button { white-space: nowrap; padding-inline: 11px; }
+.admin-badge { display: inline-block; white-space: nowrap; padding: 4px 8px; border-radius: 20px; background: #39364b; color: #e1daef; font-size: .8rem; }
+.admin-positive { background: #234537; color: #b2eccc; }
+.admin-negative { background: #4f273b; color: #fac9d9; }
+.admin-avatar, .admin-cover { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: #352a4c; color: var(--accent); object-fit: cover; }
+.admin-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.admin-dialog { width: min(590px, calc(100% - 32px)); max-height: calc(100dvh - 32px); }
+.admin-dialog h2 { margin-bottom: 14px; }
+.admin-feature-form { display: grid; gap: 12px; }
+.admin-feature-form .admin-field { max-width: 200px; margin-top: 8px; }
+.admin-feature-form > .button { justify-self: start; }
+@media (max-width: 835px) {
+    .admin-portal { grid-template-columns: 151px minmax(0, 1fr); }
+    .admin-totals, .admin-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .admin-top { padding-inline: 12px; }
+    .admin-portal { grid-template-columns: minmax(0, 1fr); }
+    .admin-sidebar { position: static; min-height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-overview { grid-template-columns: 1fr; }
+}
+
+.admin-support-content > .back-link { display: inline-block; margin-top: 10px; }

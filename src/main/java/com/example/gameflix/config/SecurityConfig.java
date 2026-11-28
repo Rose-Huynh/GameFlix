@@ -1,11 +1,16 @@
 package com.example.gameflix.config;
 
+import com.example.gameflix.repository.UserRepository;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.server.resource.InvalidBearerTokenException;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.time.Duration;
 import java.util.Base64;
 import java.util.List;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -74,24 +79,42 @@ public class SecurityConfig {
         if (origin.contains("*")) throw new IllegalArgumentException("Configure a specific frontend origin");
         var cors = new CorsConfiguration();
         cors.setAllowedOrigins(List.of(origin));
-        cors.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
+        cors.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         cors.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         var source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", cors);
         return source;
     }
 
-    // Keep registration and login public; require bearer tokens for other routes.
+    // Keep the homepage, game catalog, and account entry points public.
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationEntryPoint unauthorized) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationEntryPoint unauthorized, UserRepository users) throws Exception {
         // Stateless bearer authentication does not use browser login cookies.
         return http.cors(cors -> {}).csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/favicon.png", "/assets/**", "/api/features", "/api/games", "/api/games/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/subscriptions/plans", "/api/subscriptions/plans/*/quote").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(unauthorized))
-                .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> {}).authenticationEntryPoint(unauthorized))
+                .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(token -> authenticate(token, users))).authenticationEntryPoint(unauthorized))
                 .build();
+    }
+    private JwtAuthenticationToken authenticate(Jwt token, UserRepository users) {
+        int id;
+        try {
+            id = Integer.parseInt(token.getSubject());
+        } catch (NumberFormatException exception) {
+            throw new InvalidBearerTokenException("Invalid account");
+        }
+        var user = users.findAccessById(id).orElseThrow(() -> new InvalidBearerTokenException("Invalid account"));
+        Object version = token.getClaims().getOrDefault("ver", 0L);
+        if (user.isSuspended() || !(version instanceof Number number) || number.longValue() != user.getAuthVersion()) {
+            throw new InvalidBearerTokenException("Invalid account session");
+        }
+        return new JwtAuthenticationToken(token, List.of(new SimpleGrantedAuthority("ROLE_" + user.getAccountRole())));
     }
 }

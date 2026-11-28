@@ -1,0 +1,138 @@
+#account-page { margin: 20px auto 16px; }
+.join-panel {
+    display: grid;
+    grid-template-columns: minmax(270px, 36%) minmax(0, 1fr);
+    max-width: 980px;
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #171722;
+}
+.join-art {
+    padding: clamp(24px, 4vw, 48px);
+    background: linear-gradient(180deg, #100b21e8, #17102255 62%, #17102205),
+                #181228 url("/assets/join-gameflix.jpg") center / cover;
+}
+.join-art h1 { margin-top: clamp(12px, 5vw, 64px); font-size: clamp(2rem, 4vw, 3.5rem); }
+.join-art p { max-width: 28ch; margin-top: 14px; color: #e0dbea; line-height: 1.55; }
+.join-content { padding: clamp(20px, 4vw, 40px); }
+.join-content > h2 { margin-bottom: 16px; }
+.account-form { display: grid; gap: 14px; min-width: 0; }
+.registration-details { min-width: 0; margin: 0; padding: 0; border: 0; }
+.registration-details legend { padding: 0; margin-bottom: 10px; font-weight: 700; }
+.account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.account-field { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.account-field > label, .account-field legend { font-weight: 650; font-size: .875rem; }
+.required-field::after { content: " *"; color: #d2bcff; }
+.account-field input:not([type="checkbox"]), .account-field textarea, .account-field select { width: 100%; }
+.account-field textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid #555568;
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-height: 85px;
+    resize: vertical;
+}
+.account-field small { display: block; font-size: .8125rem; }
+.field-error, .form-status { color: #ffb3c5; }
+.field-error:empty, .form-status:empty { display: none; }
+.account-field [aria-invalid="true"] { border-color: #ffb3c5; }
+.password-field { position: relative; }
+.password-field input { padding-right: 70px; }
+.password-toggle { position: absolute; top: 0; right: 10px; min-height: 44px; padding: 0 5px; }
+.picture-field { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.picture-field > label, .picture-field > small { grid-column: 1 / -1; }
+.picture-preview .profile-avatar { width: 44px; }
+.picture-field input[type="file"] { font-size: .875rem; }
+.picture-field > button { grid-column: 2; justify-self: start; }
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    aspect-ratio: 1;
+    flex: none;
+    overflow: hidden;
+    border: 1px solid #695092;
+    border-radius: 50%;
+    background: #342750;
+    color: #e2d4ff;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar .icon { width: 52%; height: 52%; }
+.terms-line, .choice-options { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: .875rem; }
+.terms-line input, .choice input { min-height: auto; accent-color: var(--primary); width: 16px; height: 16px; margin: 0; }
+.text-button { display: inline; padding: 0; border: 0; background: none; color: #c9b6ff; text-decoration: underline; }
+.existing-account { text-align: center; margin-top: 14px; font-size: .875rem; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.account-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    min-height: 525px;
+    max-width: 1200px;
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #15151f;
+}
+.account-sidebar { display: flex; flex-direction: column; gap: 8px; padding: 18px 12px; border-right: 1px solid var(--line); }
+.account-sidebar a, .account-sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    color: var(--text);
+    font-size: .875rem;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+.account-sidebar [aria-current="page"] { background: var(--primary); color: white; font-weight: 700; }
+.account-sidebar :is(a, button):hover { background: #372c51; }
+.account-main { min-width: 0; padding: clamp(15px, 3vw, 30px); }
+.account-main > .muted { margin-block: 6px 15px; }
+.account-title { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.account-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-wrap: anywhere; }
+.account-card > .button { margin-top: 12px; }
+.account-title + .account-card { margin-top: 15px; }
+.account-card h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.account-card form { max-width: 680px; margin-top: 14px; }
+.account-card form > button { justify-self: start; }
+.profile-overview { display: flex; align-items: center; gap: 16px; }
+.profile-overview > .button { margin: 0 0 0 auto; }
+.overview-text { min-width: 0; }
+.overview-text p { font-size: .875rem; margin-top: 5px; }
+.overview-text h2 { margin-bottom: 0; }
+.account-columns { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; margin-block: 12px; }
+.account-info { margin: 0; }
+.account-info-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; padding-block: 8px; font-size: .875rem; }
+.account-info-row + .account-info-row { border-top: 1px solid #353544; }
+.account-info dt { color: #cecad9; }
+.account-info dd { margin: 0; white-space: pre-wrap; }
+#profile-dialog { width: min(620px, calc(100% - 32px)); max-height: calc(100dvh - 36px); }
+#profile-dialog h2 { margin-bottom: 18px; }
+.choice-group { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 0; }
+.choice { display: inline-flex; align-items: center; gap: 6px; padding: 5px; }
+.platform-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 18px; }
+.platform-tags li { padding: 7px 11px; border-radius: 8px; color: #e0d2ff; border: 1px solid #574777; background: #29223b; }
+.dropdown a { padding: 10px; border-radius: 6px; }
+.dropdown a:hover { background: #343447; }
+@media (max-width: 850px) {
+    .join-panel { grid-template-columns: minmax(200px, 32%) minmax(0, 1fr); }
+    .account-layout { grid-template-columns: 155px minmax(0, 1fr); }
+    .account-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    .join-panel, .account-layout { grid-template-columns: 1fr; }
+    .join-art { min-height: 210px; background-position: center 68%; }
+    .join-art h1 { margin-top: 0; }
+    .account-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid var(--line); }
+    .profile-overview { flex-wrap: wrap; }
+    .profile-overview > .button { margin-left: 0; }
+}
+@media (max-width: 420px) {
+    .account-fields { grid-template-columns: 1fr; }
+}
